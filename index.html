@@ -424,37 +424,20 @@
       grid-column: 1 / -1;
     }
 
-    .pool-status {
-      background: var(--win-bg-dark);
-      border: 2px dashed rgba(56, 217, 255, 0.45);
-      padding: 10px 12px;
-      font-size: 0.86rem;
+    .filter-summary-wrap {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .pool-right {
-      display: inline-flex;
+      flex-direction: column;
       align-items: center;
       gap: 8px;
-    }
-
-    .pool-count {
-      font-family: var(--font-en);
-      font-size: 0.74rem;
-      color: var(--mint);
     }
 
     .filter-reset-mini {
       font-family: var(--font-jp);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--cream);
       background: #1a2d6e;
       border: 2px solid #758bc9;
-      padding: 2px 7px;
+      padding: 3px 10px;
       cursor: pointer;
     }
 
@@ -1716,21 +1699,16 @@
           </div>
         </div>
 
-        <div class="pool-status" aria-live="polite">
-          <span>たいしょうクエスト</span>
-          <div class="pool-right">
-            <span class="pool-count" id="poolCountDisplay">210 / 210 HIT!</span>
-            <button type="button" class="filter-reset-mini is-hidden" id="resetFilterBtn">リセット</button>
-          </div>
-        </div>
-
         <button type="button" class="gacha-trigger-btn" id="spinBtn">
           <span id="spinBtnText">ガチャを まわす！</span>
         </button>
 
-        <p class="command-footnote" id="filterSummaryNote">
-          げんざいのじょうけん：きぶん「すべて」× エリア「どこでも」× じかん「いつでも」
-        </p>
+        <div class="filter-summary-wrap">
+          <p class="command-footnote" id="filterSummaryNote">
+            げんざいのじょうけん：きぶん「すべて」× エリア「どこでも」× じかん「いつでも」
+          </p>
+          <button type="button" class="filter-reset-mini is-hidden" id="resetFilterBtn">条件をリセット</button>
+        </div>
       </section>
 
       <!-- Right Column: Game Boy LCD Monitor + Roulette / Detailed Quest Card -->
@@ -6822,7 +6800,6 @@
       const seLabel = document.getElementById('seLabel');
       const bgmToggleBtn = document.getElementById('bgmToggleBtn');
       const bgmLabel = document.getElementById('bgmLabel');
-      const poolCountDisplay = document.getElementById('poolCountDisplay');
       const resetFilterBtn = document.getElementById('resetFilterBtn');
       const filterSummaryNote = document.getElementById('filterSummaryNote');
       const spinBtn = document.getElementById('spinBtn');
@@ -6875,8 +6852,6 @@
           btn.setAttribute('aria-pressed', btn.getAttribute('data-value') === state.timeSlot ? 'true' : 'false');
         });
 
-        const matches = getMatchingPlans();
-        poolCountDisplay.textContent = matches.length + ' / ' + PLANS.length + ' HIT!';
         filterSummaryNote.innerHTML =
           '<span class="nowrap-chunk">げんざいのじょうけん：</span>'
           + '<span class="nowrap-chunk">きぶん「' + escapeHTML(state.mood) + '」×</span>'
